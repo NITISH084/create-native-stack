@@ -1,10 +1,8 @@
 #!/usr/bin/env node
 
 import { intro, outro, text, isCancel, select, cancel, log } from "@clack/prompts";
-import { validateProjectName } from "./utils.js";
+import { validateProjectName, isPackageManagerInstalled } from "./utils.js";
 import { generateProject } from "./generator.js";
-import { configureNativeWind, installNativeWind } from "./nativewind.js";
-import { runCommand } from "./runner.js";
 
 const DEFAULT_PROJECT_NAME = "my-app";
 
@@ -41,6 +39,16 @@ async function main() {
 
   if (isCancel(packageManager)) {
     cancel("Operation cancelled.");
+    return;
+  }
+
+  const isInstalled = await isPackageManagerInstalled(packageManager);
+
+  if (!isInstalled) {
+    cancel(
+      `${packageManager} is not installed. Please install it or select another package manager.`
+    );
+    process.exitCode = 1;
     return;
   }
 

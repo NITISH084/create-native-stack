@@ -42,12 +42,6 @@ export async function generateProject(
 
   await runCommand(packageManager, ["install"], projectPath);
 
-  await runCommand(
-    packageManager,
-    ["install"],
-    projectPath
-  );
-
   log.info("Installing NativeWind...");
 
   await installNativeWind(projectPath, packageManager);

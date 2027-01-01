@@ -7,10 +7,16 @@ export function runCommand(
   cwd?: string
 ): Promise<void> {
   return new Promise ((resolve, reject) => {
+    const env = { ...process.env };
+
+    delete env.npm_config_package;
+    delete env.npm_config_call;
+
     const child = spawn(command, args, {
       cwd,
-      stdio: "inherit",
       // "stdio: ""inherit"""	Child process ka input/output parent terminal se connect karna
+      stdio: "inherit",
+      env,
     })
 
     child.on("error", reject);
