@@ -1,6 +1,6 @@
 {
   "name": "create-native-stack",
-  "version": "0.0.1",
+  "version": "0.0.2",
   "description": "An opinionated Expo starter CLI with NativeWind, Supabase, and RevenueCat.",
   "type": "module",
   "bin": {
