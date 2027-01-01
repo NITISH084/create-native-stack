@@ -7,7 +7,7 @@ import {
   AuthProvider,
   useAuth,
 } from "../providers/auth-provider";
-import { RevenueCatProvider } from "../../revenuecat/providers/revenuecat-provider";
+import { RevenueCatProvider } from "../providers/revenuecat-provider";
 
 function RootNavigator() {
   const { session, isLoading } = useAuth();

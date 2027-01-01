@@ -13,6 +13,7 @@
   "scripts": {
     "clean": "node -e \"require('node:fs').rmSync('dist', { recursive: true, force: true })\"",
     "build": "tsc",
+    "test": "npm run build && node --test",
     "dev": "npm run build && node dist/index.js",
     "prepack": "npm run clean && npm run build"
   },
