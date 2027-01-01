@@ -1,0 +1,57 @@
+{
+  "name": "create-native-stack",
+  "version": "0.0.1",
+  "description": "An opinionated Expo starter CLI with NativeWind, Supabase, and RevenueCat.",
+  "type": "module",
+  "bin": {
+    "create-native-stack": "./dist/index.js"
+  },
+  "files": [
+    "dist",
+    "templates"
+  ],
+  "scripts": {
+    "build": "tsc",
+    "dev": "npm run build && node dist/index.js",
+    "prepack": "npm run build"
+  },
+  "keywords": [
+    "react-native",
+    "expo",
+    "expo-router",
+    "typescript",
+    "nativewind",
+    "tailwindcss",
+    "supabase",
+    "revenuecat",
+    "cli",
+    "starter",
+    "scaffold",
+    "boilerplate",
+    "authentication",
+    "subscriptions",
+    "mobile"
+  ],
+  "engines": {
+    "node": "^22.13.0 || ^24.3.0 || >=26.0.0"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/NITISH084/create-native-stack.git"
+  },
+  "homepage": "https://github.com/NITISH084/create-native-stack#readme",
+  "bugs": {
+    "url": "https://github.com/NITISH084/create-native-stack/issues"
+  },
+  "author": "Nitish Kumar",
+  "license": "MIT",
+  "devDependencies": {
+    "@types/cross-spawn": "^6.0.6",
+    "@types/node": "^26.6.12",
+    "typescript": "^7.1.2"
+  },
+  "dependencies": {
+    "@clack/prompts": "^1.9.1",
+    "cross-spawn": "^8.0.0"
+  }
+}
